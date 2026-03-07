@@ -1,0 +1,155 @@
+body {
+    font-family: 'Courier New', Courier, monospace; 
+    background: linear-gradient(to bottom right, #f0c2d6, #b3cceb, #d1c5e6, #e6d7c3);
+    background-attachment: fixed;
+    color: #362740; 
+    margin: 0;
+    line-height: 1.6;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes fade-in {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes drift-large {
+    0% { transform: translateX(0) scale(1); }
+    100% { transform: translateX(120vw) scale(1); }
+}
+
+@keyframes drift-medium {
+    0% { transform: translateX(0) scale(0.8); }
+    100% { transform: translateX(120vw) scale(0.8); }
+}
+
+@keyframes drift-small {
+    0% { transform: translateX(0) scale(0.5); }
+    100% { transform: translateX(120vw) scale(0.5); }
+}
+
+.cloud-wrapper {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: -1; overflow: hidden;
+    animation: fade-in 2s ease-in; /* Makes the clouds softly appear when you change pages! */
+}
+
+.cloud {
+    background-color: #ffffff; 
+    opacity: 0.6; 
+    width: 160px; height: 50px;
+    border-radius: 50px; position: absolute;
+    left: -300px; 
+}
+
+.cloud::before, .cloud::after {
+    content: ''; position: absolute; background-color: #ffffff; border-radius: 50%;
+}
+.cloud::before { width: 70px; height: 70px; top: -35px; left: 20px; }
+.cloud::after { width: 90px; height: 90px; top: -50px; right: 25px; }
+
+.c1 { top: 15%; animation: drift-large 35s linear infinite; animation-delay: -15s; }
+.c2 { top: 50%; animation: drift-small 45s linear infinite; animation-delay: -35s; }
+.c3 { top: 75%; animation: drift-medium 40s linear infinite; animation-delay: -8s; }
+
+header { padding: 3rem; text-align: center; }
+
+header h1 {
+    font-size: 3rem; letter-spacing: 4px; color: white;
+    text-shadow: 3px 3px 0px #e66a89, -3px -3px 0px #45b5cc;
+    text-transform: uppercase; margin: 0;
+}
+
+nav { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 15px; }
+
+nav a {
+    text-decoration: none; color: #362740; font-weight: bold;
+    background-color: rgba(255, 255, 255, 0.5); padding: 10px 25px;
+    border-radius: 50px; border: 2px solid white; transition: 0.3s;
+}
+
+nav a:hover, nav a.active {
+    background-color: #e66a89; border-color: #e66a89; color: white; 
+}
+
+main { padding: 20px; max-width: 900px; margin: auto; }
+
+section.card {
+    background-color: rgba(255, 255, 255, 0.45); 
+    border: 2px solid rgba(255, 255, 255, 0.7); 
+    border-radius: 20px; padding: 30px; margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05); transition: 0.3s; 
+    animation: float 6s ease-in-out infinite;
+}
+
+section.card:nth-child(even) { animation-delay: 2s; } 
+
+section.card:hover { 
+    background-color: rgba(255, 255, 255, 0.65);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15); 
+}
+
+h2, h3 { color: #45b5cc; border-bottom: 3px dotted white; padding-bottom: 8px; }
+
+.grid-container { display: grid;
+     grid-template-columns: 1fr; gap: 30px; align-items: center; }
+
+.profile-img {
+    width: 80%; 
+    max-width: 280px; 
+    border-radius: 15px; 
+    border: 6px solid white; 
+    display: block; 
+    margin: 0 auto; 
+    transition: 0.3s;
+}
+
+.profile-img:hover { 
+    border-color: #e66a89; 
+    transform: scale(1.05); 
+}
+
+footer { text-align: center; padding: 20px; font-weight: bold; color: #362740; opacity: 0.7; }
+
+@media (min-width: 600px) {
+    .grid-container { grid-template-columns: 1fr 2fr; }
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+}
+
+#quote {
+    color: #e66a89; 
+    background-color: rgba(255, 255, 255, 0.5); 
+    border-left: 4px solid #45b5cc; 
+    padding: 10px 20px;
+    margin: 20px 0;
+    border-radius: 0 10px 10px 0;
+}
+
+.project-media {
+    width: 100%;
+    max-width: 100%;   
+    box-sizing: border-box; 
+    height: auto;
+    margin-top: 5%;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.5); 
+    display: block;
+    transition: transform 0.3s;
+}
+
+.project-media:hover {
+    transform: scale(1.02); 
+}
+
+.card {
+    padding: 25px; 
+    box-sizing: border-box;
+}
+
+.projects-grid .card {
+    padding: 20px;
+}
